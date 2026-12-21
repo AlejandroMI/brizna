@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>Brizna</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="album.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <script defer src="app.js"></script>
+    <link
+      rel="preload"
+      as="image"
+      href="hover.webp"
+      media="(prefers-reduced-motion: no-preference)"
+    />
+    <link rel="stylesheet" href="hover.css" />
+  </head>
+  <body>
+    <main aria-label="Brizna"></main>
+    <div id="overlay"></div>
+    <div id="toast" role="status"></div>
+    <input type="file" id="file" accept="image/*" hidden />
+  </body>
+</html>

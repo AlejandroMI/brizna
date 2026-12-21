@@ -1,0 +1,144 @@
+/* Keep the framing used when saving the photo. The guide still uses silhouettes. */
+.albumCard .open {
+  padding: 0;
+  align-items: stretch;
+}
+.albumCover {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #e8e8e8;
+  color: #777;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.albumCover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.albumCard .love {
+  width: 33px;
+  height: 33px;
+  top: 9px;
+  right: 9px;
+  border-radius: 50%;
+  background: #fffffff0;
+  color: var(--ink);
+  box-shadow: 0 1px 5px #0001;
+}
+.albumCard .love svg {
+  width: 17px;
+  height: 17px;
+}
+.albumTotal {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  background: #111b;
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 720;
+  font-size: 12px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.albumLabel {
+  min-width: 0;
+  padding: 11px 13px 14px;
+}
+.albumLabel h3,
+.albumLabel .sub {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.albumStrip {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 4px 0 6px;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+.albumStrip .child {
+  width: clamp(94px, 28vw, 126px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  scroll-snap-align: start;
+}
+.albumStrip .child .photoThumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 14px;
+}
+.albumStrip .child b,
+.albumStrip .child i {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.albumStrip .child b {
+  font-size: 13px;
+}
+.albumStrip .child i {
+  font-size: 11px;
+}
+@media (max-height: 520px) and (max-width: 680px) {
+  .searching .albumCover {
+    border-radius: 12px;
+  }
+  .searching .albumLabel {
+    padding: 0;
+  }
+  .searching .albumCard .love {
+    margin-top: -16.5px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .searching .albumTotal {
+    right: 3px;
+    bottom: 3px;
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .searching .albumTotal svg {
+    display: none;
+  }
+}
+/* A complete species name is often longer than a nickname. */
+.albumCard .albumLabel h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.24;
+}
+.albumCard .albumLabel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+.albumLabel .sub {max-width:100%;margin:0}
+.albumCard .love::after {content:"";position:absolute;inset:-6px}

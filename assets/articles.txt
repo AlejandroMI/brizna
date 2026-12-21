@@ -1,0 +1,260 @@
+cat Felis catus
+dog Canis familiaris
+pigeon Columba livia
+bird Passeriformes
+bee Anthophila
+butterfly Lepidoptera
+ant Formicidae
+snail Caracol
+ladybug Coccinellidae
+flower Bellis perennis
+fly Mosca
+spider Araneae
+duck Pato
+magpie Pica pica
+robin Erithacus rubecula
+frog Anura
+toad Bufonidae
+gecko Gekkota
+mushroom Seta
+rabbit Oryctolagus cuniculus
+squirrel Sciuridae
+swan Cygnus (género)
+lizard Lacertilia
+dragonfly Anisoptera
+wasp Avispa
+hedgehog Erinaceinae
+poppy Papaver rhoeas
+clover Trifolium
+dandelion Taraxacum officinale
+rose Rosa
+bumble Bombus
+bat Chiroptera
+fox Vulpes vulpes
+turtle Testudines
+penguin Spheniscidae
+mantis Mantodea
+beetle Coleoptera
+hopper Caelifera
+cricket Gryllidae
+cockroach Blattodea
+cicada Cicadidae
+tick Ixodoidea
+scorpion Scorpiones
+weevil Curculionidae
+snake Serpentes
+croc Crocodylidae
+iguana Iguana (género)
+chameleon Chamaeleonidae
+axolotl Ambystoma mexicanum
+salamander Salamandra salamandra
+newt Salamandridae
+eagle Águila
+owl Búho
+jay Garrulus glandarius
+toucan Ramphastidae
+hen Gallus gallus domesticus
+rooster Gallus gallus domesticus
+parrot Psittacoidea
+flamingo Phoenicopteridae
+peacock Pavo cristatus
+stork Ciconiidae
+goose Anser (animal)
+hummer Trochilidae
+vulture Buitre
+heron Ardeidae
+pelican Pelecanus
+ostrich Struthio camelus
+horse Equus ferus caballus
+cow Bos taurus
+pig Sus scrofa domestica
+hare Lepus
+marmot Marmota
+boar Sus scrofa
+otter Lutrinae
+beaver Castor
+badger Meles meles
+weasel Mustela nivalis
+wolf Canis lupus
+lynx Lynx (animal)
+tiger Panthera tigris
+lion Panthera leo
+leopard Panthera pardus
+cheetah Acinonyx jubatus
+bear Ursidae
+panda Ailuropoda melanoleuca
+redpanda Ailurus fulgens
+elephant Elephantidae
+koala Phascolarctos cinereus
+zebra Cebra
+monkey Mono
+gorilla Gorilla
+chimp Pan troglodytes
+sloth Folivora
+camel Camelus
+llama Lama glama
+hippo Hippopotamus amphibius
+shark Selachii
+ray Batomorphi
+orca Orcinus orca
+whale Mysticeti
+sealion Otariinae
+jelly Medusozoa
+star Asteroidea
+crab Brachyura
+urchin Echinoidea
+fish Pez
+corn Zea mays
+orchid Orchidaceae
+berry Fragaria
+pumpkin Calabaza
+olive Olea europaea
+oak Quercus ilex
+lavender Lavandula stoechas
+rosemary Salvia rosmarinus
+swallow Hirundo rustica
+kingfisher Alcedo atthis
+crow Corvus corone
+seagull Larus michahellis
+s0 Pelophylax perezi
+s1 Hyla meridionalis
+s2 Bufo spinosus
+s3 Epidalea calamita
+s4 Salamandra salamandra
+s5 Natrix maura
+s6 Tarentola mauritanica
+s7 Timon lepidus
+s8 Podarcis muralis
+s9 Hemidactylus turcicus
+s10 Mauremys leprosa
+s11 Emys orbicularis
+s12 Chamaeleo chamaeleon
+s13 Rana temporaria
+s14 Rana dalmatina
+s15 Passer domesticus
+s16 Pica pica
+s17 Erithacus rubecula
+s18 Columba livia
+s19 Anas platyrhynchos
+s20 Turdus merula
+s21 Hirundo rustica
+s22 Apus apus
+s23 Delichon urbicum
+s24 Erinaceus europaeus
+s25 Alcedo atthis
+s26 Ciconia ciconia
+s27 Apis mellifera
+s28 Coccinella septempunctata
+s29 Bombus terrestris
+s30 Vanessa atalanta
+s31 Pieris brassicae
+s32 Papilio machaon
+s33 Mantis religiosa
+s34 Vespula germanica
+s35 Olea europaea
+s36 Quercus ilex
+s37 Papaver rhoeas
+s38 Lavandula stoechas
+s39 Bellis perennis
+s40 Taraxacum officinale
+s41 Trifolium repens
+s42 Rosa canina
+s43 Larus michahellis
+s44 Corvus corone
+s45 Salvia rosmarinus
+xdolphin Delphinidae
+xoctopus Octopoda
+xnarwhal Monodon monoceros
+xjaguar Panthera onca
+xgiraffe Giraffa
+xrhino Rhinocerotidae
+xkangaroo Canguro
+xplatypus Ornithorhynchus anatinus
+xhyena Hyaenidae
+xlemur Lemuriformes
+xcapybara Hydrochoerus hydrochaeris
+xtapir Tapirus
+xraccoon Procyon lotor
+xmeerkat Suricata suricatta
+xmole Talpidae
+xreddeer Cervus elaphus
+xreindeer Rangifer tarandus
+xdonkey Equus africanus asinus
+xgoat Capra aegagrus hircus
+xsheep Ovis orientalis aries
+xrat Rattus
+xmouse Mus musculus
+xhamster Cricetinae
+xseal Phocidae
+xwalrus Odobenus rosmarus
+xbeluga Delphinapterus leucas
+xseahorse Hippocampus
+xsalmon Salmo salar
+xtuna Thunnus
+xeel Anguilla anguilla
+xclownfish Amphiprioninae
+xsquid Teuthida
+xcuttle Sepiida
+xnautilus Nautilus
+xcoral Coral
+xsponge Porifera
+xalbatross Diomedeidae
+xkiwi Apteryx
+xwoodpecker Picidae
+xfalcon Falco peregrinus
+xcondor Vultur gryphus
+xbarnowl Tyto alba
+xquail Coturnix coturnix
+xtoucanette Alcedinidae
+xcobra Cobra
+xpython Pythonidae
+xanaconda Eunectes
+xviper Viperidae
+xkomodo Varanus komodoensis
+xcaiman Caiman
+xcentipede Chilopoda
+xmillipede Diplopoda
+xmosquito Culicidae
+xfirefly Lampyridae
+xsilk Bombyx mori
+xslug Babosa
+xworm Lumbricidae
+xtardigrade Tardigrada
+xvelociraptor Velociraptor
+xtrex Tyrannosaurus rex
+xdinosaur Dinosauria
+xarchaeopteryx Archaeopteryx
+xcactus Cactaceae
+xfern Polypodiidae
+xmoss Bryophyta sensu stricto
+xalgae Alga
+xlichen Liquen
+xfungus Fungi
+xmycelium Micelio
+xyeast Levadura
+xmycorrhiza Micorriza
+xtruffle Tuber
+xsunflower Helianthus annuus
+xbamboo Bambusoideae
+xpine Pinus
+xpalm Arecaceae
+xseq Sequoioideae
+xsundew Planta carnívora
+xdarwin Evolución biológica
+xselection Selección natural
+xpollination Polinización
+xdance Danza de la abeja
+xecholocation Ecolocalización
+xmigration Migración animal
+xcamouflage Cripsis
+xmimicry Mimetismo
+xhibernate Hibernación
+xglow Bioluminiscencia
+xmeta Metamorfosis (biología)
+xphotosynthesis Fotosíntesis
+xgerminate Germinación
+xsymbiosis Simbiosis
+xecology Ecosistema
+xweb Cadena trófica
+xdna Ácido desoxirribonucleico
+xbiodiversity Biodiversidad

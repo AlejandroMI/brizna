@@ -1,0 +1,121 @@
+name: Brizna
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brizna-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Field guide and Vera
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Test the guide, storage, scanner flows and chat contracts
+        env:
+          VERA_FIXTURES: ${{ runner.temp }}
+        run: |
+          npm test
+          bash tools/check-chat.sh
+  android:
+    name: Android package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      pending: ${{ steps.version.outputs.pending }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build from a clean checkout without credentials
+        run: |
+          echo '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  android/gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+          npm ci
+          android/gradlew -p android assembleRelease
+          python3 tools/verify-package.py android/build/outputs/apk/release/Brizna-release-unsigned.apk
+      - name: Check release version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg v "$version" '.elements[0].versionName == $v' android/build/outputs/apk/release/output-metadata.json
+          grep -F "Brizna $version" src/app.js
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+            if ! grep -Fxq "v$version" <<< "$tags"; then echo 'pending=yes' >> "$GITHUB_OUTPUT"; fi
+          fi
+  release:
+    name: Signed Android beta
+    needs: [checks, android]
+    if: github.repository == 'AlejandroMI/brizna' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.android.outputs.pending == 'yes'
+    environment: android-beta
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      VERSION: ${{ needs.android.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Export public certificate
+        env:
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+          ANDROID_SIGNING_STORE: ${{ secrets.ANDROID_SIGNING_STORE }}
+        run: bash tools/sign.sh certificate
+      - name: Check the beta budget and prepare the optional online service
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node tools/prepare-beta.mjs android/generated/release/res/raw/vera_access.bin "$RUNNER_TEMP/public.der"
+      - run: android/gradlew -p android assembleRelease
+      - name: Sign and verify the update certificate
+        env:
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+          ANDROID_SIGNING_STORE: ${{ secrets.ANDROID_SIGNING_STORE }}
+        run: bash tools/sign.sh sign
+      - name: Verify the exact file going to testers
+        run: |
+          python3 tools/verify-package.py Brizna.apk --online
+          shasum -a 256 -c SHA256SUMS.txt
+      - name: Publish one immutable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "v$VERSION" Brizna.apk SHA256SUMS.txt --target "$GITHUB_SHA" \
+            --title "Brizna $VERSION · Android beta" --notes-file docs/release.md --generate-notes --latest

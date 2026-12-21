@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' version '8.10.1' }
+
+android {
+    namespace 'es.brizna.campo'
+    compileSdk 36
+    buildFeatures { buildConfig true }
+    androidResources { noCompress += ["tflite"] }
+    defaultConfig {
+        applicationId 'es.brizna.campo'
+        manifestPlaceholders = [briznaName: 'Brizna']
+        minSdk 26
+        targetSdk 36
+        versionCode 19
+        versionName '0.7.0'
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['../assets']
+        }
+        release.res.srcDirs = ['generated/release/res']
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.dev'
+            manifestPlaceholders = [briznaName: 'Brizna Dev']
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.ai.edge.litert:litert:1.4.0'
+}
+
+tasks.register('bundleGuide', Exec) {
+    workingDir '..'
+    commandLine 'npm', 'run', 'build'
+}
+tasks.named('preBuild').configure { dependsOn 'bundleGuide' }

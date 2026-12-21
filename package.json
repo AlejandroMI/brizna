@@ -1,0 +1,27 @@
+{
+  "name": "brizna",
+  "version": "0.7.0",
+  "description": "Guía de naturaleza, reconocimiento local y colección de hallazgos para Android.",
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "d3-delaunay": "^6.0.6",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.94.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "three": "^0.160.1"
+  },
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --target=chrome90 --minify --outfile=assets/app.js",
+    "dev": "npm run build && python3 -m http.server 4141 --bind 127.0.0.1 --directory assets",
+    "test": "npm run build && node tools/run-tests.mjs",
+    "android": "cd android && ./gradlew assembleDebug"
+  },
+  "engines": {
+    "node": ">=22.15"
+  }
+}

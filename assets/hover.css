@@ -1,0 +1,33 @@
+/* The original still remains the default, including in reduced-motion mode. */
+@media (prefers-reduced-motion: no-preference) {
+  #conversation .startChat .veraArt {
+    content: url("hover.webp");
+    transform-origin: 50% 46%;
+    animation: vera-flight 7.6s infinite both;
+    pointer-events: none;
+  }
+
+  /* Two uneven rises and a small change of bearing, independent of the wings. */
+  @keyframes vera-flight {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      animation-timing-function: cubic-bezier(.36, 0, .28, 1);
+    }
+    19% {
+      transform: translate3d(2.4%, -3.4%, 0) rotate(2.7deg);
+      animation-timing-function: cubic-bezier(.49, 0, .44, 1);
+    }
+    38% {
+      transform: translate3d(1.7%, .9%, 0) rotate(-1.6deg);
+      animation-timing-function: cubic-bezier(.38, 0, .36, 1);
+    }
+    61% {
+      transform: translate3d(-2.8%, -2.4%, 0) rotate(-3.1deg);
+      animation-timing-function: cubic-bezier(.51, 0, .45, 1);
+    }
+    86% {
+      transform: translate3d(-1.2%, 1.6%, 0) rotate(.6deg);
+      animation-timing-function: cubic-bezier(.36, 0, .41, 1);
+    }
+  }
+}

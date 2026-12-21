@@ -1,0 +1,693 @@
+/* Each state shares the same outside edges, tap targets and baseline. */
+.dock {
+  --side: 64px;
+  --gutter: 10px;
+  --bar: 68px;
+  --ease: cubic-bezier(0.2, 0.82, 0.22, 1);
+  width: min(94vw, 405px);
+  gap: var(--gutter);
+}
+.dock nav {
+  position: relative;
+  inset: auto;
+  height: var(--bar);
+  overflow: hidden;
+  isolation: isolate;
+}
+.dock .scan {
+  width: var(--side);
+  height: var(--side);
+}
+.dock nav button {
+  position: relative;
+  z-index: 1;
+}
+.dock nav:before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  bottom: 6px;
+  width: calc((100% - 12px) / 3);
+  left: 6px;
+  border-radius: 60px;
+  background: #f2f2f2;
+  transform: translateX(var(--offset, 0%));
+}
+.dock[data-tab="chat"] {
+  --offset: 100%;
+}
+.dock[data-tab="album"] {
+  --offset: 200%;
+}
+.withConversation main .dock {
+  visibility: hidden;
+}
+#conversation footer {
+  padding: 10px 0 max(16px, env(safe-area-inset-bottom));
+  flex: none;
+}
+#conversation footer .dock {
+  z-index: 0;
+  position: relative;
+  inset: auto;
+  margin: auto;
+  transform: none;
+}
+#conversation .chatActions {
+  display: flex;
+  gap: 6px;
+}
+#conversation header {
+  position: relative;
+  flex: none;
+}
+#conversation header > div:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#conversation .dialogue {
+  overflow-anchor: none;
+}
+#conversation form.composer {
+  pointer-events: auto;
+  align-items: flex-end;
+  position: absolute;
+  left: 0;
+  min-height: var(--bar);
+  width: calc(100% - var(--side) - var(--gutter));
+  padding: 12px;
+  gap: 10px;
+  background: #fff;
+  border: 0;
+  border-radius: calc(var(--bar) / 2);
+  box-shadow:
+    0 5px 24px #00000017,
+    inset 0 0 0 1px #00000008;
+}
+#conversation form.composer:focus-within {
+  box-shadow:
+    0 5px 22px #00000012,
+    inset 0 0 0 1.5px #0002;
+}
+#conversation .composer textarea {
+  color: #181818;
+  font-size: 16px;
+  line-height: 22px;
+  padding: 10px 0;
+  caret-color: #181818;
+  height: 42px;
+  align-self: center;
+  scrollbar-width: none;
+}
+#conversation .composer textarea::placeholder {
+  color: #707070;
+  opacity: 1;
+}
+#conversation .attachButton {
+  align-self: flex-end;
+  margin-bottom: 1px;
+}
+#conversation .focus nav {
+  pointer-events: none;
+  visibility: hidden;
+  min-height: max(var(--bar), calc(var(--field-height, 42px) + 24px));
+}
+#conversation .focus .sendQuestion {
+  pointer-events: auto;
+  width: var(--side);
+  height: var(--side);
+  border-radius: 100%;
+  flex: none;
+  align-self: flex-end;
+  margin-bottom: calc((var(--bar) - var(--side)) / 2);
+  box-shadow: 0 5px 18px #0002;
+  background: #101010;
+  color: white;
+}
+#conversation .focus .sendQuestion svg {
+  width: 25px;
+  height: 25px;
+}
+#conversation .focus .sendQuestion:disabled {
+  opacity: 1;
+  background: #282828;
+  color: #bdbdbd;
+}
+#conversation .focus .sendQuestion:active {
+  transform: scale(0.91);
+}
+@media (max-width: 348px) {
+  .dock {
+    --side: 58px;
+    --gutter: 8px;
+    width: calc(100vw - 16px);
+  }
+  .dock nav {
+    padding: 0 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dock nav:before {
+    left: 4px;
+    width: calc((100% - 8px) / 3);
+  }
+  #conversation form.composer {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  #conversation .composer textarea {
+    font-size: 15px;
+  }
+}
+@media (max-height: 520px) {
+  #conversation footer {
+    padding: 5px 0 max(7px, env(safe-area-inset-bottom));
+  }
+  #conversation .dock {
+    --bar: 56px;
+    --side: 54px;
+  }
+  #conversation form.composer {
+    padding: 7px 10px;
+  }
+  #conversation .focus nav {
+    min-height: max(var(--bar), calc(var(--field-height, 42px) + 14px));
+  }
+  #conversation .attachButton {
+    margin: 0;
+  }
+  #conversation .startChat {
+    margin: 9px auto 0;
+  }
+  #conversation .startChat h2 {
+    margin: 4px 0 12px;
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock .oldPrompt {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 6;
+    width: calc(100% - var(--side) - var(--gutter));
+    height: var(--bar);
+    color: #707070;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border-radius: 48px;
+    pointer-events: none;
+    animation: foldPrompt 0.14s cubic-bezier(0.35, 0.08, 0.28, 0.98) forwards;
+    font-size: clamp(15px, 4.1vw, 16px);
+    font-weight: 550;
+  }
+  .oldPrompt span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    color: #444;
+  }
+  @keyframes foldPrompt {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(0.94);
+      opacity: 0;
+    }
+  }
+  #conversation .focus .sendQuestion {
+    transition:
+      transform 0.28s var(--ease),
+      opacity 0.16s,
+      background 0.2s,
+      visibility 0.16s;
+  }
+  .dock[data-from="guide"] nav:before {
+    animation: tabSlide 0.35s var(--ease);
+    --from: 0%;
+  }
+  .dock[data-from="album"] nav:before {
+    animation: tabSlide 0.35s var(--ease);
+    --from: 200%;
+  }
+  .dock[data-from="chat"] nav:before {
+    animation: tabSlide 0.35s var(--ease);
+    --from: 100%;
+  }
+  @keyframes tabSlide {
+    from {
+      transform: translateX(var(--from));
+    }
+  }
+  .dock[data-from="chat"] nav button {
+    animation: tabOpen 0.29s 0.06s var(--ease) backwards;
+  }
+  .dock nav button:first-child {
+    --drift: 20px;
+  }
+  .dock nav button:last-child {
+    --drift: -20px;
+  }
+  @keyframes tabOpen {
+    from {
+      opacity: 0;
+      transform: translateX(var(--drift, 0px)) scale(0.84);
+    }
+  }
+  #conversation[data-from] {
+    animation: paperIn 0.23s ease-out backwards;
+  }
+  @keyframes paperIn {
+    from {
+      background-color: #fafafa00;
+    }
+  }
+  #conversation[data-from] header,
+  #conversation[data-from] .dialogue,
+  #conversation[data-from] .contextBar {
+    animation: pageIn 0.32s cubic-bezier(0.22, 0.75, 0.22, 1) backwards;
+  }
+  #conversation[data-from="guide"] {
+    --shift: 20px;
+  }
+  #conversation[data-from="album"] {
+    --shift: -20px;
+  }
+  @keyframes pageIn {
+    from {
+      opacity: 0;
+      transform: translate(var(--shift, 0px), 6px);
+    }
+  }
+  #conversation[data-from]:not([data-from="card"]) .focus nav {
+    animation: oldBar 0.35s both;
+    visibility: visible;
+  }
+  #conversation[data-from="album"] .focus {
+    --origin: 200%;
+  }
+  #conversation[data-from="guide"] .focus {
+    --origin: 0%;
+  }
+  #conversation[data-from="card"] footer {
+    animation: showInk 0.26s var(--ease) backwards;
+  }
+  #conversation[data-from] .focus nav button {
+    animation: tabOpen 0.2s cubic-bezier(0.36, 0, 0.68, 0.44) reverse both;
+  }
+  #conversation[data-from] .focus nav:before {
+    animation: intoField 0.29s var(--ease) both;
+  }
+  @keyframes intoField {
+    from {
+      transform: translateX(var(--origin, 100%));
+    }
+    50% {
+      transform: translateX(100%) scaleX(1.05);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%) scaleX(2.94);
+      opacity: 0;
+    }
+  }
+  @keyframes oldBar {
+    0%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  #conversation[data-from] .focus .composer {
+    z-index: 6;
+    animation: stretchField 0.2s 0.09s ease-in-out backwards;
+  }
+  @keyframes stretchField {
+    from {
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+  #conversation[data-from] .focus .composer > * {
+    animation: showInk 0.22s 0.14s var(--ease) backwards;
+  }
+  @keyframes showInk {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .hero.opening,
+  .home .wrap.returning {
+    animation: openCard 0.29s cubic-bezier(0.2, 0.78, 0.26, 1);
+  }
+  @keyframes openCard {
+    from {
+      transform: translateY(6px) scale(0.99);
+      opacity: 0.48;
+    }
+  }
+}
+
+#conversation .composer .attachButton {
+  position: relative;
+  min-width: 42px;
+}
+#conversation .composer .attachButton:after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+#conversation .composer:active {
+  cursor: text;
+}
+#conversation .chatActions .icon {
+  min-width: 44px;
+  min-height: 44px;
+}
+#conversation .focus .composer {
+  cursor: text;
+}
+#conversation .focus .sendQuestion:disabled {
+  pointer-events: none;
+}
+#conversation header .icon {
+  min-height: 44px;
+  min-width: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock .oldPrompt {
+    display: none;
+  }
+}
+/* A sliding page must never widen Android's layout viewport. */
+.home main,
+body.detail main {
+  overflow-x: clip;
+}
+.dock nav button:focus-visible {
+  outline-offset: -5px;
+  border-radius: 40px;
+}
+
+#conversation .attachSheet {
+  padding: 0;
+  justify-content: flex-end;
+  background: #10101040;
+}
+#conversation .attachMenu {
+  background: #fff;
+  border-radius: 30px 30px 0 0;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 16px 18px max(16px, env(safe-area-inset-bottom));
+  max-height: 84%;
+  display: flex;
+  flex-direction: column;
+}
+#conversation .attachMenu .split {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#conversation .attachMenu h2 {
+  flex: 1;
+  font-size: 20px;
+  margin-left: 6px;
+  letter-spacing: -0.7px;
+}
+#conversation .attachMenu .icon,
+#conversation .queued .icon {
+  height: 44px;
+  width: 44px;
+  flex: none;
+  background: #f5f5f5;
+  box-shadow: none;
+  border-radius: 50%;
+}
+#conversation .attachMenu .scrollThreads {
+  padding: 2px;
+  margin-top: 8px;
+}
+#conversation .attachRow {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 16px;
+  font-weight: 650;
+  gap: 16px;
+  min-height: 60px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 18px;
+}
+#conversation .attachRow:active {
+  background: #f5f5f5;
+}
+#conversation .attachRow span {
+  flex: 1;
+}
+#conversation .attachRow small {
+  display: inline-block;
+  font-size: 11px;
+  color: #727272;
+  font-weight: 600;
+  margin: 0 0 0 5px;
+}
+#conversation .attachRow svg:last-child {
+  color: #898989;
+}
+#conversation .queued:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 10px;
+  width: min(93vw, 405px);
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 14px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 2px 12px #0000000c;
+}
+#conversation .queued img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+#conversation .queued b {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#conversation .queued > svg {
+  margin: 0 8px;
+  flex: none;
+}
+#conversation .queued[hidden],
+#conversation input[hidden] {
+  display: none;
+}
+#conversation .attachMenu .threadChoice span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#conversation .userBubble small {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #conversation .threadList.attachSheet {
+    animation: dimmerIn 180ms ease-out;
+  }
+  .attachMenu {
+    animation: sheetUp 260ms cubic-bezier(0.18, 0.84, 0.21, 1);
+  }
+  .queued:not([hidden]) {
+    animation: showInk 160ms ease-out;
+  }
+  @keyframes dimmerIn {
+    from {
+      background: transparent;
+    }
+  }
+  @keyframes sheetUp {
+    from {
+      transform: translateY(60%);
+      opacity: 0;
+    }
+  }
+  #conversation[data-from] .focus .sendQuestion svg {
+    animation: sendIn 280ms var(--ease);
+  }
+  @keyframes sendIn {
+    from {
+      transform: rotate(32deg) scale(0.64);
+      opacity: 0.2;
+    }
+  }
+}
+#conversation .startChat[hidden] {
+  display: none;
+}
+#conversation .attachMenu .chatRecord {
+  outline: none;
+  margin: 0;
+  padding: 10px 6px;
+  min-height: 68px;
+  border-radius: 14px;
+}
+#conversation .attachMenu .chatRecord:active {
+  background: #f5f5f5;
+}
+#conversation .attachMenu .chatRecord img {
+  height: 48px;
+  width: 48px;
+  border-radius: 15px;
+}
+#conversation .attachMenu .chatRecord small {
+  color: #787878;
+}
+#conversation .dialogue .queued:not([hidden]) {
+  position: relative;
+  margin: clamp(12px, 12vh, 104px) auto 0;
+  display: flex;
+  flex-direction: column;
+  width: min(72vw, 244px, 45vh);
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  gap: 20px;
+}
+#conversation .dialogue .queued img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 26px;
+  box-shadow: 0 6px 24px #0001;
+}
+#conversation .dialogue .queued b {
+  width: 100%;
+  text-align: center;
+  letter-spacing: -0.7px;
+  font-size: 22px;
+}
+#conversation .dialogue .queued > svg {
+  width: 60%;
+  height: 120px;
+  padding: 32px;
+  border-radius: 24px;
+  color: #333;
+  background: #eee;
+}
+#conversation .dialogue .queued .icon {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: #fffe;
+  height: 38px;
+  width: 38px;
+}
+@media (max-height: 510px) {
+  #conversation .dialogue .queued:not([hidden]) {
+    margin-top: 10px;
+    width: min(100%, 360px);
+    flex-direction: row;
+    gap: 12px;
+    text-align: left;
+  }
+  #conversation .dialogue .queued img,
+  #conversation .dialogue .queued > svg {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+  #conversation .dialogue .queued > svg {
+    padding: 16px;
+  }
+  #conversation .dialogue .queued .icon {
+    position: static;
+    background: #eee;
+  }
+  #conversation .dialogue .queued b {
+    text-align: left;
+    font-size: 16px;
+    letter-spacing: -0.35px;
+  }
+}
+#conversation .recordPhotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(44%, 146px), 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+#conversation .recordPhotos .viewRecord {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow:
+    0 2px 8px #0000000a,
+    inset 0 0 0 1px #0000000b;
+  min-width: 0;
+  padding: 6px 6px 12px;
+  display: block;
+  text-align: left;
+}
+#conversation .viewRecord img {
+  width: 100%;
+  aspect-ratio: 1.28;
+  object-fit: cover;
+  display: block;
+  border-radius: 15px;
+}
+#conversation .viewRecord:only-child img {
+  aspect-ratio: 1.9;
+  max-height: 210px;
+}
+#conversation .viewRecord b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  margin: 9px 5px 3px;
+  overflow-wrap: anywhere;
+}
+#conversation .viewRecord small {
+  margin: 0 5px;
+  font-weight: 550;
+}
+#conversation small.photoEvidence {
+  margin: 8px 4px 0;
+}
+
+#conversation footer .veraDisclosure {
+  display: block;
+  margin: 0 auto 10px;
+  padding: 0 23px;
+  max-width: 440px;
+  color: #595959;
+  font-size: 12px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+#conversation .veraDisclosure .offlineOnly {
+  display: inline;
+  font: inherit;
+  font-weight: 740;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+}
