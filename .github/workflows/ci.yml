@@ -14,9 +14,13 @@ concurrency:
 
 jobs:
   checks:
-    name: Field guide and Vera
+    name: Tests · ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [guide, journey, chat, interface]
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,12 +29,16 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - name: Test the guide, storage, scanner flows and chat contracts
+      - name: Run regression suite
         env:
           VERA_FIXTURES: ${{ runner.temp }}
-        run: |
-          npm test
-          bash tools/check-chat.sh
+          BRIZNA_SUITE: ${{ matrix.suite }}
+        run: npm test
+      - name: Verify the native chat contract
+        if: matrix.suite == 'chat'
+        env:
+          VERA_FIXTURES: ${{ runner.temp }}
+        run: bash tools/check-chat.sh
   android:
     name: Android package
     runs-on: ubuntu-24.04

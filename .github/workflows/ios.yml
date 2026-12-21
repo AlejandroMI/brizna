@@ -1,0 +1,35 @@
+name: iOS preview
+on:
+  pull_request:
+    paths: ['ios/**', 'src/**', 'assets/**', '.github/workflows/ios.yml', 'package*.json']
+  push:
+    branches: [main]
+    paths: ['ios/**', 'src/**', 'assets/**', '.github/workflows/ios.yml', 'package*.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Generate the SwiftUI host
+        run: |
+          command -v xcodegen || brew install xcodegen
+          bash ios/prepare.sh
+      - name: Compile for iPhone Simulator and check the bundled guide
+        run: |
+          xcodebuild -quiet -project ios/Brizna.xcodeproj -scheme Brizna \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/Derived" \
+            CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/Derived/Build/Products/Debug-iphonesimulator/Brizna.app"
+          test -s "$app/Web/index.html"
+          test -s "$app/Web/app.js"
+          test -s "$app/Web/models/frog.glb"

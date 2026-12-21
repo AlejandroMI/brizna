@@ -20,3 +20,6 @@ vera_access.bin
 .DS_Store
 work/
 outputs/
+ios/Web/
+ios/*.xcodeproj/
+DerivedData/

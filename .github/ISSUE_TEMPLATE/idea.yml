@@ -1,0 +1,16 @@
+name: Idea · Nueva propuesta
+description: Propose a species, a region, a 3D study or an experience.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do in Brizna?
+      description: Give one example in English or Spanish.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How could we try the smallest version of it?
+      description: Links to sources, references and licenses are welcome.

@@ -1,0 +1,26 @@
+name: Field report · Prueba en el móvil
+description: A wrong match, a visual glitch or something unexpected on your phone.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: English or Spanish is fine. Please leave out private photos, keys, faces and exact locations.
+  - type: input
+    id: device
+    attributes:
+      label: Device, OS and Brizna version
+      placeholder: Pixel 8, Android 16, Brizna 0.7.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the steps, language and whether you were offline.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional evidence
+      description: For a wrong identification, include a public reference and why you think it fits better.
