@@ -1,10 +1,18 @@
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
 (async () => {
-  const b = await chromium.launch({ channel: "chrome", headless: true });
+  // Cover the static cards on devices without WebGL. journey-test exercises a
+  // real WebGL canvas and the download/retry path separately.
+  const b = await chromium.launch({
+    channel: "chrome",
+    args: ["--disable-webgl"],
+  });
   try {
-    const page = await b.newPage({ viewport: { width: 360, height: 770 } });
-    page.setDefaultTimeout(5000);
+    const page = await b.newPage({
+      viewport: { width: 360, height: 770 },
+      reducedMotion: "reduce",
+    });
+    page.setDefaultTimeout(15000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.route("http://localhost/**", (route) => {
@@ -98,7 +106,7 @@ const assert = require("node:assert/strict");
         .evaluateAll((nodes) => nodes.map((el) => el.dataset.action));
       for (const action of children) {
         await click(action);
-        await page.locator(".stage img, .stage canvas").first().waitFor();
+        await page.locator(".stage img").first().waitFor();
         await click("back");
         visited++;
       }

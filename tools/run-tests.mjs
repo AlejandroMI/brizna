@@ -19,7 +19,7 @@ for (const name of readdirSync("tools")
   console.log("→", name);
   const check = spawnSync(process.execPath, ["tools/" + name], {
     stdio: "inherit",
-    timeout: 180000,
+    timeout: 330000,
     cwd: root,
     env: { ...process.env, APP: root },
   });

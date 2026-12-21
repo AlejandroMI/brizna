@@ -15,6 +15,7 @@ const assets = path.resolve(__dirname, "../assets");
       viewport: { width: 360, height: 740 },
       hasTouch: true,
       isMobile: true,
+      reducedMotion: "reduce",
     });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
@@ -22,7 +23,8 @@ const assets = path.resolve(__dirname, "../assets");
       if (m.text().includes("Shader Error"))
         errors.push(m.text().slice(0, 200));
     });
-    p.setDefaultTimeout(7500);
+    // CPU-only CI runners compile shaders synchronously on the first frame.
+    p.setDefaultTimeout(30000);
     await p.route("http://localhost/**", (r) => {
       const file = new URL(r.request().url()).pathname;
       let target = path.join(assets, file);
