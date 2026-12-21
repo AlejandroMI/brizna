@@ -22,7 +22,7 @@ Take a picture of a frog. You unlock its silhouette, get a 3D figure to turn aro
 2. Tap the black scanner button and point it at something nearby, or pick a photo. Confirm the suggestion or choose the right card yourself.
 3. Save your first sighting. You can give it a nickname later. Try **Settings → Language** to switch between English and Spanish.
 
-The world guide has **118 groups**. The first regional guide covers **46 Iberian species**. Your collection keeps separate sightings, even when two cats unlock the same group.
+The current beta has **118 groups** and detailed notes for **46 Iberian species**. Your collection keeps separate sightings, even when two cats unlock the same group.
 
 <img src="docs/media/cats.png" alt="Two procedural cat coats, a brown tabby and a black and white cat with green eyes" width="100%">
 
@@ -38,7 +38,7 @@ Identification is a suggestion. Never use Brizna to decide whether to approach, 
 
 ## Make something with us
 
-We'd love to see a chameleon that looks alive before you even rotate it, or a guide you could take to Costa Rica. Start with a [small issue](https://github.com/AlejandroMI/brizna/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or share a [field report](https://github.com/AlejandroMI/brizna/issues/new/choose).
+Which five animals could you find on a walk near home? Help us pick the [first cards for Spain](https://github.com/AlejandroMI/brizna/issues/2) or sketch the [trophy for completing a collection](https://github.com/AlejandroMI/brizna/issues/13). Start with a [small issue](https://github.com/AlejandroMI/brizna/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or share a [field report](https://github.com/AlejandroMI/brizna/issues/new/choose).
 
 ```sh
 git clone https://github.com/AlejandroMI/brizna.git
@@ -54,7 +54,7 @@ Open [localhost:4141](http://127.0.0.1:4141). The browser preview is useful for 
 | The first 3D cats, what went wrong and what helped | [Field notes](docs/decisions.md) |
 | The renderer and animated animals | [Studio](src/studio.js) · [Cat](src/cat) · [Wildlife](src/wildlife) |
 | How a photo becomes a suggestion | [Field matching](src/field.js) · [Native scanner](android/src/Main.java) |
-| Building another regional collection | [Roadmap](docs/roadmap.md) |
+| World, country collections and trophies | [Roadmap](docs/roadmap.md) |
 | iPhone groundwork | [iOS plan](ios/README.md) |
 | Shipping a signed beta | [Releases](docs/publishing.md) |
 
