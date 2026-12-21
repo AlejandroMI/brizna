@@ -15,4 +15,12 @@ La guía local funciona sin conexión. Vera en línea es opcional, para adultos 
 
 Una identificación puede ser incorrecta. Nunca decidas tocar, acercarte o comer algo a partir de una sugerencia.
 
-¿Te apetece ayudar? Puedes [abrir una propuesta](https://github.com/AlejandroMI/brizna/issues/new/choose) en español o en inglés. Nos interesan mucho los casos en que falla el escáner, las colecciones por países y el movimiento de los animales en 3D.
+¿Te apetece ayudar? Puedes [abrir una propuesta](https://github.com/AlejandroMI/brizna/issues/new/choose) en español o en inglés. Nos interesan mucho los casos en que falla el escáner y cómo mejorar el movimiento de los animales en 3D.
+
+## Lo próximo que queremos probar
+
+Elige **Mundo** o una colección de país. Empezaremos con **España**, con animales que puedas ver en un paseo cerca de casa. Si encuentras un gorrión, el mismo hallazgo puede desbloquear una ficha en las dos colecciones. Dos fotos del mismo animal se conservan en tu álbum y cuentan una sola vez para el trofeo.
+
+Queremos que los trofeos funcionen sin conexión y sin registro. Más adelante, una cuenta opcional permitiría recuperar los avances al cambiar de móvil. Eso requiere mantener un servicio de sincronización. Una copia que puedas exportar e importar sería un primer paso sin servidores.
+
+Estas funciones están en diseño. Puedes [proponer los primeros cinco animales de España](https://github.com/AlejandroMI/brizna/issues/2) o [diseñar los trofeos](https://github.com/AlejandroMI/brizna/issues/13).
